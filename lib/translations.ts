@@ -40,7 +40,7 @@ export const translations = {
     hero: {
       slides: [
         {
-          subtitle: "MIRAI LAB STORE",
+          subtitle: "MIRΛI LAB STORE",
           title: "Streetwear\nCatania",
           cta: "Scopri lo Shop",
         },

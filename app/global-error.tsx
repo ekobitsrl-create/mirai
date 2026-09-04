@@ -22,7 +22,7 @@ export default function GlobalError({
   reset: () => void
 }) {
   useEffect(() => {
-    console.error("Errore globale MIRAI", error)
+    console.error("Errore globale MIRΛI", error)
   }, [error])
 
   return (
@@ -31,7 +31,7 @@ export default function GlobalError({
         <main style={pageStyle}>
           <div style={{ width: "100%", maxWidth: 520, border: "1px solid #3a2b4d", padding: 32 }}>
             <p style={{ margin: 0, color: "#a855f7", fontSize: 12, fontWeight: 700, letterSpacing: "0.24em" }}>
-              MIRAI
+              MIRΛI
             </p>
             <h1 style={{ margin: "16px 0 0", fontSize: 26 }}>
               La pagina non si è caricata correttamente

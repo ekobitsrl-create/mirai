@@ -33,6 +33,7 @@ import { getProductVariantKey } from "@/lib/product-titles"
 import { getCatalogItemId } from "@/lib/catalog-identifiers"
 import { MetaPixelEvent } from "@/components/meta-pixel-event"
 import { PostHogCommerceEvent } from "@/components/posthog-commerce-event"
+import { stylizeBrandText } from "@/lib/brand"
 
 function formatCategory(slug: string) {
   return slug.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase())
@@ -119,7 +120,7 @@ export function ProductDetail({
   const detailItems = product.detail_items || []
   const gallery = useMemo(() => getGalleryViews(product), [product])
   const selectedImage = gallery[selectedImageIndex] || gallery[0]
-  const displayTitle = product.name
+  const displayTitle = stylizeBrandText(product.name)
   const firstOrderPrice = Math.round(
     Number(product.price) * (1 - FIRST_ORDER_DISCOUNT_PERCENT / 100) * 100,
   ) / 100
@@ -381,7 +382,7 @@ export function ProductDetail({
           <section className="mirai-neon-card relative overflow-hidden rounded-[1.75rem] p-5 sm:p-7 lg:p-7">
           <div className="relative sm:flex sm:items-start sm:justify-between sm:gap-6">
             <div className="min-w-0 flex-1">
-              <p className="pr-20 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#9f86ff] sm:pr-0">MIRAI LAB / {product.brand || formatCategory(product.category)}</p>
+              <p className="pr-20 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#9f86ff] sm:pr-0">MIRΛI LAB / {stylizeBrandText(product.brand || formatCategory(product.category))}</p>
               <h1 className="mt-5 max-w-xl text-xl font-medium leading-[1.08] tracking-[-0.035em] text-white sm:mt-3 sm:text-3xl lg:text-[2rem]">{displayTitle}</h1>
               <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
                 <p className="text-xl font-semibold">{formatPrice(product.price)}</p>
@@ -513,7 +514,7 @@ export function ProductDetail({
             </button>
           </div>
 
-          {product.description && <p className="mt-6 max-w-xl text-sm leading-6 text-white/70">{product.description}</p>}
+          {product.description && <p className="mt-6 max-w-xl text-sm leading-6 text-white/70">{stylizeBrandText(product.description)}</p>}
           {product.supplier_sku && (
             <p className="mt-3 text-[9px] uppercase tracking-[0.2em] text-white/40">
               Codice prodotto {product.supplier_sku}
@@ -583,7 +584,7 @@ export function ProductDetail({
                 <ul className="space-y-1.5">
                   {detailItems.map((detail) => <li key={detail}>• {detail}</li>)}
                 </ul>
-              ) : product.description}
+              ) : product.description ? stylizeBrandText(product.description) : null}
             </Details>
             {(product.composition || product.care) && (
               <Details title="Composizione e cura">
@@ -614,7 +615,7 @@ export function ProductDetail({
                 <div className="mirai-neon-frame mirai-neon-lift relative mb-3 aspect-[4/5] overflow-hidden rounded-2xl bg-white/5">
                   {item.image_url && <Image src={item.image_url} alt={item.name} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.035]" sizes="(max-width: 768px) 50vw, 25vw" />}
                 </div>
-                <h3 className="truncate text-xs font-medium group-hover:text-[#9f86ff]">{item.name}</h3>
+                <h3 className="truncate text-xs font-medium group-hover:text-[#9f86ff]">{stylizeBrandText(item.name)}</h3>
                 <p className="mt-1 text-xs text-white/45">{formatPrice(item.price)}</p>
               </Link>
             ))}
@@ -712,7 +713,7 @@ function SizeGuide({ product, onClose }: { product: StoreProduct; onClose: () =>
       <button type="button" className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} aria-label="Chiudi guida taglie" />
       <div className="relative w-full max-w-2xl bg-[#141416] p-6 text-white shadow-2xl md:p-9">
         <div className="flex items-start justify-between gap-4">
-          <div><p className="text-[9px] uppercase tracking-[0.26em] text-[#9f86ff]">MIRAI fit guide</p><h2 className="mt-2 text-2xl font-medium">Guida alle taglie</h2></div>
+          <div><p className="text-[9px] uppercase tracking-[0.26em] text-[#9f86ff]">MIRΛI fit guide</p><h2 className="mt-2 text-2xl font-medium">Guida alle taglie</h2></div>
           <button type="button" onClick={onClose} className="p-1 text-white/40 hover:text-white" aria-label="Chiudi"><X className="h-5 w-5" /></button>
         </div>
         <p className="mt-5 text-xs leading-6 text-white/45">{product.fit_note || "Scegli la tua taglia abituale."}</p>

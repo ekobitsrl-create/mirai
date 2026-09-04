@@ -9,6 +9,7 @@ import { useCart } from "@/lib/cart-context"
 import { useLanguage } from "@/lib/language-context"
 import { getCategoryImage } from "@/lib/category-images"
 import { getCatalogItemId } from "@/lib/catalog-identifiers"
+import { stylizeBrandText } from "@/lib/brand"
 
 type Product = {
   id: string
@@ -121,11 +122,11 @@ export function CollectionProducts({
             className="text-3xl font-bold tracking-tight text-foreground md:text-4xl"
             style={{ fontFamily: "var(--font-space-grotesk)" }}
           >
-            {category.name}
+            {stylizeBrandText(category.name)}
           </h1>
           {category.description && (
             <p className="text-muted-foreground mt-2 text-lg">
-              {category.description}
+              {stylizeBrandText(category.description)}
             </p>
           )}
           <p className="text-sm text-primary mt-2">
@@ -295,7 +296,7 @@ export function CollectionProducts({
                             {"MIR\u039BI"}
                           </p>
                           <h3 className="text-sm font-medium text-foreground group-hover:text-primary transition-colors duration-300">
-                            {product.name}
+                            {stylizeBrandText(product.name)}
                           </h3>
                         </div>
                         <p className="text-sm font-semibold text-foreground">

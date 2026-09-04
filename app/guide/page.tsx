@@ -6,7 +6,7 @@ import { SEO_GUIDES } from "@/lib/seo-guides"
 import { buildSeoMetadata, createBreadcrumbJsonLd, createWebPageJsonLd } from "@/lib/seo"
 
 const GUIDE_DESCRIPTION =
-  "Guide MIRAI su fit oversize, tessuti, outfit streetwear, cura dei capi, t-shirt personalizzate e cappelli custom."
+  "Guide MIRΛI su fit oversize, tessuti, outfit streetwear, cura dei capi, t-shirt personalizzate e cappelli custom."
 
 export const metadata = buildSeoMetadata({
   title: "Guide streetwear: fit, outfit e custom",
@@ -29,7 +29,7 @@ export default function GuidePage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(createWebPageJsonLd({
             type: "CollectionPage",
-            name: "Guide streetwear MIRAI",
+            name: "Guide streetwear MIRΛI",
             description: GUIDE_DESCRIPTION,
             path: "/guide",
           })),
@@ -51,7 +51,7 @@ export default function GuidePage() {
         <div className="relative mx-auto max-w-7xl">
           <div className="max-w-4xl">
             <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.28em] text-primary">
-              <BookOpen className="h-4 w-4" /> MIRAI Journal
+              <BookOpen className="h-4 w-4" /> MIRΛI Journal
             </p>
             <h1 className="mt-5 font-[family-name:var(--font-space-grotesk)] text-[clamp(2.6rem,7vw,6rem)] font-bold uppercase leading-[0.9] tracking-[-0.055em]">
               Guide <span className="bg-gradient-to-r from-[#c7b8ff] via-primary to-[#d54dff] bg-clip-text text-transparent">streetwear.</span>

@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { useLanguage } from "@/lib/language-context"
+import { stylizeBrandText } from "@/lib/brand"
 import {
   getCategoryCardImage,
   hasFittedCategoryCardImage,
@@ -84,7 +85,7 @@ export function Collections({ categories = [] }: { categories?: Category[] }) {
                     {cat.name}
                   </h3>
                   {cat.description && (
-                    <p className="text-white/70 text-sm mb-3 line-clamp-2">{cat.description}</p>
+                    <p className="text-white/70 text-sm mb-3 line-clamp-2">{stylizeBrandText(cat.description)}</p>
                   )}
                   <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-white group-hover:text-primary transition-colors duration-300">
                     {t.collections.shopNow}

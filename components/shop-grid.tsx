@@ -20,6 +20,7 @@ import { useCart } from "@/lib/cart-context"
 import type { StoreProduct } from "@/lib/products"
 import { useLanguage } from "@/lib/language-context"
 import { getCatalogItemId } from "@/lib/catalog-identifiers"
+import { stylizeBrandText } from "@/lib/brand"
 
 type Category = {
   id: string
@@ -302,7 +303,7 @@ export function ShopGrid({
     })
     setQuickAddProduct(null)
     setQuickAddSize(null)
-    setNotice(`${product.name} · ${size} aggiunta al carrello`)
+    setNotice(`${stylizeBrandText(product.name)} · ${size} aggiunta al carrello`)
   }
 
   return (
@@ -321,7 +322,7 @@ export function ShopGrid({
                 {labels.title}
               </h1>
               <p className="mt-6 max-w-xl text-sm leading-6 text-white/55 md:text-base">
-                Silhouette oversize, grafiche decise e dettagli custom. Ogni capo MIRAI nasce per vivere la strada, non per seguire una stagione.
+                Silhouette oversize, grafiche decise e dettagli custom. Ogni capo MIRΛI nasce per vivere la strada, non per seguire una stagione.
               </p>
             </div>
             <div className="grid grid-cols-3 border-y border-white/10 py-5 text-center lg:min-w-[390px]">
@@ -589,7 +590,7 @@ function ProductCard({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="mb-1 text-[8px] font-semibold uppercase tracking-[0.25em] text-primary md:text-[9px]">{categoryName}</p>
-            <h2 className="truncate text-xs font-medium text-white transition-colors group-hover:text-primary md:text-sm">{product.name}</h2>
+            <h2 className="truncate text-xs font-medium text-white transition-colors group-hover:text-primary md:text-sm">{stylizeBrandText(product.name)}</h2>
           </div>
           <p className="shrink-0 text-xs font-medium text-white md:text-sm">{formatPrice(product.price)}</p>
         </div>
@@ -661,7 +662,7 @@ function FilterDrawer({
                       onChange={() => onCategory(category.slug)}
                       className="h-4 w-4 accent-primary"
                     />
-                    {category.name}
+                    {stylizeBrandText(category.name)}
                   </span>
                   <span className="text-[10px] text-white/30">{category.count}</span>
                 </label>
@@ -756,7 +757,7 @@ function QuickAdd({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[9px] uppercase tracking-[0.24em] text-primary">{labels.quickAdd}</p>
-                <h2 className="mt-1 text-lg font-medium">{product.name}</h2>
+                <h2 className="mt-1 text-lg font-medium">{stylizeBrandText(product.name)}</h2>
                 <p className="mt-1 text-sm text-white/55">{formatPrice(product.price)}</p>
               </div>
               <button type="button" onClick={onClose} className="p-1.5 text-white/40 hover:text-white" aria-label="Chiudi"><X className="h-5 w-5" /></button>

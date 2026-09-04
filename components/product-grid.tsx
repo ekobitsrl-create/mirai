@@ -8,6 +8,7 @@ import { useCart } from "@/lib/cart-context"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { useLanguage } from "@/lib/language-context"
 import { getCatalogItemId } from "@/lib/catalog-identifiers"
+import { stylizeBrandText } from "@/lib/brand"
 
 type Product = {
   id: string
@@ -56,7 +57,7 @@ export function ProductGrid({ products, title, subtitle }: { products: Product[]
             className="text-2xl md:text-4xl font-bold tracking-tight text-foreground"
             style={{ fontFamily: "var(--font-space-grotesk)" }}
           >
-            {displayTitle}
+            {stylizeBrandText(displayTitle)}
           </h2>
         </div>
 
@@ -130,7 +131,7 @@ export function ProductGrid({ products, title, subtitle }: { products: Product[]
               <div>
                 <p className="text-[10px] tracking-[0.2em] uppercase text-primary mb-0.5">{"MIR\u039BI"}</p>
                 <h3 className="text-xs md:text-sm font-medium text-foreground group-hover:text-primary transition-colors duration-300 line-clamp-2 mb-1">
-                  {product.name}
+                  {stylizeBrandText(product.name)}
                 </h3>
                 <p className="text-sm font-semibold text-foreground">
                   {"\u20AC"}{Number(product.price).toFixed(2)}

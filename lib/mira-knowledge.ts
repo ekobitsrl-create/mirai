@@ -44,7 +44,7 @@ export type MiraKnowledgeReply = {
 }
 
 // The offline fallback catalog is populated at runtime from the database
-// (see setMiraCatalog, called client-side by the MIRA guide widget). When the
+// (see setMiraCatalog, called client-side by the MIRΛ guide widget). When the
 // live /api/mira endpoint answers, product data comes from the DB catalog instead.
 let miraCatalog: StoreProduct[] = []
 
@@ -196,7 +196,7 @@ function contextualFollowUp(message: string, context: MiraKnowledgeContext) {
 
   if (context.lastIntent === "returns" || context.lastIntent === "refund") {
     if (hasAny(message, ["gratis", "gratuito", "costa"])) {
-      return answer("returns", "MIRAI sostiene le spese di spedizione per ogni reso approvato e invia un'etichetta prepagata.", "/resi", "Dettagli reso")
+      return answer("returns", "MIRΛI sostiene le spese di spedizione per ogni reso approvato e invia un'etichetta prepagata.", "/resi", "Dettagli reso")
     }
     return answer("refund", "Dopo la ricezione e la verifica del reso, il rimborso viene elaborato entro 14 giorni sul metodo di pagamento usato dal cliente al checkout.", "/resi", "Dettagli rimborso")
   }
@@ -227,7 +227,7 @@ export function getMiraLocalReply(rawMessage: string, context: MiraKnowledgeCont
   if (asksShipping && asksReturns) {
     return answer(
       "shipping",
-      "La spedizione è sempre gratuita e la consegna stimata varia in base al prodotto: 3–5 oppure 7–12 giorni lavorativi, come indicato nella scheda. Se il capo non va bene, puoi chiedere il reso entro 14 giorni: per ogni reso approvato MIRAI invia un'etichetta prepagata e sostiene le spese di restituzione.",
+      "La spedizione è sempre gratuita e la consegna stimata varia in base al prodotto: 3–5 oppure 7–12 giorni lavorativi, come indicato nella scheda. Se il capo non va bene, puoi chiedere il reso entro 14 giorni: per ogni reso approvato MIRΛI invia un'etichetta prepagata e sostiene le spese di restituzione.",
       "/faq",
       "Vedi tutte le FAQ",
     )
@@ -266,7 +266,7 @@ export function getMiraLocalReply(rawMessage: string, context: MiraKnowledgeCont
   }
 
   if (hasAny(message, ["chi sei", "come ti chiami", "sei un bot", "sei vera", "sei umano", "cosa sei"])) {
-    return answer("identity", "Sono MIRA, la guida digitale di MIRAI LAB STORE. Non sono una persona e non sostituisco l’assistenza, ma conosco il sito e posso aiutarti a orientarti.", "/chi-siamo", "Scopri MIRAI")
+    return answer("identity", "Sono MIRΛ, la guida digitale di MIRΛI LAB STORE. Non sono una persona e non sostituisco l’assistenza, ma conosco il sito e posso aiutarti a orientarti.", "/chi-siamo", "Scopri MIRΛI")
   }
 
   if (hasAny(message, ["cosa sai fare", "come puoi aiutarmi", "cosa posso chiedere", "aiutami", "serve aiuto"])) {
@@ -286,11 +286,11 @@ export function getMiraLocalReply(rawMessage: string, context: MiraKnowledgeCont
   }
 
   if (hasAny(message, ["annullare", "cancellare ordine", "modificare ordine", "cambiare ordine", "ordine sbagliato"])) {
-    return answer("order", "Puoi chiedere modifica o annullamento entro 2 ore dall’ordine scrivendo a info@mirailabstore.com. Se è già stato spedito, non può essere annullato ma puoi richiedere un reso.", "/contatti", "Contatta MIRAI")
+    return answer("order", "Puoi chiedere modifica o annullamento entro 2 ore dall’ordine scrivendo a info@mirailabstore.com. Se è già stato spedito, non può essere annullato ma puoi richiedere un reso.", "/contatti", "Contatta MIRΛI")
   }
 
   if (hasAny(message, ["conferma ordine", "email ordine", "non ho ricevuto", "ricevuta", "numero ordine"])) {
-    return answer("order", "Dopo l’acquisto ricevi un’email con riepilogo e numero d’ordine. Controlla anche spam e promozioni; se manca, scrivi a info@mirailabstore.com.", "/contatti", "Contatta MIRAI")
+    return answer("order", "Dopo l’acquisto ricevi un’email con riepilogo e numero d’ordine. Controlla anche spam e promozioni; se manca, scrivi a info@mirailabstore.com.", "/contatti", "Contatta MIRΛI")
   }
 
   if (hasAny(message, ["dov e il mio ordine", "dove e il mio ordine", "stato ordine", "tracciare", "tracciamento", "tracking", "pacco"])) {
@@ -299,7 +299,7 @@ export function getMiraLocalReply(rawMessage: string, context: MiraKnowledgeCont
 
   if (asksShipping) {
     if (hasAny(message, ["estero", "europa", "francia", "germania", "spagna", "regno unito", "svizzera", "internazionale"])) {
-      return answer("shipping", "MIRAI spedisce nell’Unione Europea, nel Regno Unito e in Svizzera con le tempistiche indicate sul sito. Per altre destinazioni, chiedi conferma all’assistenza.", "/spedizioni", "Destinazioni servite")
+      return answer("shipping", "MIRΛI spedisce nell’Unione Europea, nel Regno Unito e in Svizzera con le tempistiche indicate sul sito. Per altre destinazioni, chiedi conferma all’assistenza.", "/spedizioni", "Destinazioni servite")
     }
     if (hasAny(message, ["quanto costa", "costo", "prezzo", "gratis", "gratuita"])) {
       return answer("shipping", "La spedizione è sempre gratuita, senza importo minimo.", "/spedizioni", "Dettagli spedizioni")
@@ -315,12 +315,12 @@ export function getMiraLocalReply(rawMessage: string, context: MiraKnowledgeCont
     if (hasAny(message, ["personalizzato", "custom", "lavato", "indossato", "senza etichetta"])) {
       return answer("returns", "Non sono accettati prodotti personalizzati, lavati, indossati o senza etichette originali. Se hai un caso particolare, scrivi all’assistenza prima di spedire.", "/resi", "Condizioni del reso")
     }
-    return answer("returns", "Puoi richiedere il reso entro 14 giorni dalla consegna scrivendo a info@mirailabstore.com. Il capo deve essere integro, non indossato e con le etichette; MIRAI sostiene le spese di spedizione del reso approvato.", "/resi", "Come fare il reso")
+    return answer("returns", "Puoi richiedere il reso entro 14 giorni dalla consegna scrivendo a info@mirailabstore.com. Il capo deve essere integro, non indossato e con le etichette; MIRΛI sostiene le spese di spedizione del reso approvato.", "/resi", "Come fare il reso")
   }
 
   if (asksPayments) {
     if (hasAny(message, ["sicuro", "sicurezza", "dati carta", "protezione"])) {
-      return answer("payments", "I pagamenti vengono elaborati tramite Stripe: MIRAI non conserva direttamente i dati completi della carta.", "/faq", "FAQ pagamenti")
+      return answer("payments", "I pagamenti vengono elaborati tramite Stripe: MIRΛI non conserva direttamente i dati completi della carta.", "/faq", "FAQ pagamenti")
     }
     if (hasAny(message, ["klarna", "rate", "a rate", "paga dopo"])) {
       return answer("payments", "Klarna può comparire tra i pagamenti rapidi quando è abilitato e disponibile per quell’acquisto. La conferma definitiva è sempre quella mostrata al checkout.", "/faq", "FAQ pagamenti")
@@ -335,11 +335,11 @@ export function getMiraLocalReply(rawMessage: string, context: MiraKnowledgeCont
   }
 
   if (hasAny(message, ["personalizzare", "personalizzazione", "customizzare", "custom", "stampa", "ricamo", "creare maglietta"])) {
-    return answer("customization", "Puoi creare online una MIRAI Custom Heavy Tee: scegli colore, taglia, lato di stampa, testo o grafica e guarda subito l’anteprima. Costa 79 € con una stampa inclusa.", "/custom-lab#editor", "Crea la tua T-shirt")
+    return answer("customization", "Puoi creare online una MIRΛI Custom Heavy Tee: scegli colore, taglia, lato di stampa, testo o grafica e guarda subito l’anteprima. Costa 79 € con una stampa inclusa.", "/custom-lab#editor", "Crea la tua T-shirt")
   }
 
   if (hasAny(message, ["negozio", "store", "lab store", "dove siete", "indirizzo", "catania", "ritiro in negozio", "apertura"])) {
-    return answer("store", "MIRAI nasce a Catania e il MIRAI LAB STORE aprirà prossimamente. Anche il ritiro in negozio sarà disponibile a breve.", "/contatti", "Info sullo store")
+    return answer("store", "MIRΛI nasce a Catania e il MIRΛI LAB STORE aprirà prossimamente. Anche il ritiro in negozio sarà disponibile a breve.", "/contatti", "Info sullo store")
   }
 
   if (hasAny(message, ["orari", "quando rispondete", "assistenza aperta"])) {
@@ -347,7 +347,7 @@ export function getMiraLocalReply(rawMessage: string, context: MiraKnowledgeCont
   }
 
   if (hasAny(message, ["contatto", "contattare", "email", "telefono", "parlare con qualcuno", "operatore", "persona vera", "assistenza"])) {
-    return answer("contact", "Puoi scrivere a info@mirailabstore.com oppure usare la pagina Contatti. Per un ordine esistente includi sempre il numero d’ordine.", "/contatti", "Contatta MIRAI")
+    return answer("contact", "Puoi scrivere a info@mirailabstore.com oppure usare la pagina Contatti. Per un ordine esistente includi sempre il numero d’ordine.", "/contatti", "Contatta MIRΛI")
   }
 
   if (hasAny(message, ["account", "accedere", "login", "registrazione", "registrarmi", "password"])) {
@@ -355,11 +355,11 @@ export function getMiraLocalReply(rawMessage: string, context: MiraKnowledgeCont
   }
 
   if (hasAny(message, ["sostenibile", "sostenibilita", "ambiente", "riciclabile", "packaging", "confezione"])) {
-    return answer("sustainability", "Gli ordini vengono preparati in packaging MIRAI con materiali riciclabili e a basso impatto ambientale, pensati per proteggere il prodotto.", "/spedizioni", "Scopri il packaging")
+    return answer("sustainability", "Gli ordini vengono preparati in packaging MIRΛI con materiali riciclabili e a basso impatto ambientale, pensati per proteggere il prodotto.", "/spedizioni", "Scopri il packaging")
   }
 
   if (hasAny(message, ["chi e mirai", "cos e mirai", "brand", "marchio", "storia", "progetto", "nato"])) {
-    return answer("brand", "MIRAI è un progetto streetwear nato a Catania che unisce moda, tecnologia e cultura urbana, con un’estetica urban-futuristica.", "/chi-siamo", "Scopri il progetto")
+    return answer("brand", "MIRΛI è un progetto streetwear nato a Catania che unisce moda, tecnologia e cultura urbana, con un’estetica urban-futuristica.", "/chi-siamo", "Scopri il progetto")
   }
 
   const product = productFromContext(message, context)

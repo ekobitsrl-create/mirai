@@ -87,7 +87,7 @@ export function FirstProductDiscountModal() {
 
         <div className="relative">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-primary">
-            <Sparkles className="h-3.5 w-3.5" /> Benvenuto in MIRAI
+            <Sparkles className="h-3.5 w-3.5" /> Benvenuto in MIRΛI
           </span>
           <div className="mt-6 flex items-center gap-4">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground">

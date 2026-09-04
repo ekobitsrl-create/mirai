@@ -9,6 +9,7 @@ import { useCart } from "@/lib/cart-context"
 import { useLanguage } from "@/lib/language-context"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { MarqueeBanner } from "@/components/marquee-banner"
+import { BrandMark } from "@/components/brand-mark"
 
 type CategoryNode = {
   id: string
@@ -198,12 +199,7 @@ export function Navbar({ showPromo = false }: { showPromo?: boolean }) {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center shrink-0">
-              <span
-                className="text-xl font-bold tracking-[0.25em] uppercase text-white"
-                style={{ fontFamily: "var(--font-space-grotesk)" }}
-              >
-                {"MIR\u039BI"}
-              </span>
+              <BrandMark className="text-xl text-white" />
             </Link>
 
             <div className="hidden items-center gap-5 whitespace-nowrap 2xl:flex">
@@ -218,7 +214,7 @@ export function Navbar({ showPromo = false }: { showPromo?: boolean }) {
                 className="inline-flex items-center gap-1.5 rounded-full border border-primary/45 bg-primary/5 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary transition-all hover:border-primary hover:bg-primary/15 hover:text-white hover:shadow-[0_0_24px_rgba(159,134,255,0.2)]"
               >
                 <WandSparkles className="h-3.5 w-3.5" />
-                Mirai Custom Lab
+                MirΛi Custom Lab
               </Link>
               <Link
                 href="/i-nostri-beat"
@@ -368,7 +364,7 @@ export function Navbar({ showPromo = false }: { showPromo?: boolean }) {
               className="flex items-center justify-center gap-2 rounded-sm border border-primary/45 bg-primary/10 px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-primary"
               onClick={() => setMobileOpen(false)}
             >
-              <WandSparkles className="h-4 w-4" /> Mirai Custom Lab
+              <WandSparkles className="h-4 w-4" /> MirΛi Custom Lab
             </Link>
             <Link
               href="/i-nostri-beat"

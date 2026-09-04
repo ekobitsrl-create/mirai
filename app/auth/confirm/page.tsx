@@ -1,10 +1,10 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { CheckCircle2, LoaderCircle } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { createClient } from "@/lib/supabase/client"
+import { BrandMark } from "@/components/brand-mark"
 
 function safeNextPath(value: string | null) {
   return value && value.startsWith("/") && !value.startsWith("//") ? value : "/community/hub"
@@ -13,16 +13,29 @@ function safeNextPath(value: string | null) {
 export default function ConfirmAccountPage() {
   const [status, setStatus] = useState<"loading" | "success" | "error">("loading")
   const [nextPath, setNextPath] = useState("/community/hub")
+  const [isRecovery, setIsRecovery] = useState(false)
   const completed = useRef(false)
 
   useEffect(() => {
-    const destination = safeNextPath(new URLSearchParams(window.location.search).get("next"))
+    const searchParams = new URLSearchParams(window.location.search)
+    const tokenHash = searchParams.get("token_hash")
+    const recoveryFromQuery = tokenHash && searchParams.get("type") === "recovery"
+    const requestedDestination = safeNextPath(searchParams.get("next"))
+    const recoveryFromUrl = recoveryFromQuery || new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery"
+    const destination = recoveryFromUrl ? "/auth/update-password" : requestedDestination
+    setIsRecovery(Boolean(recoveryFromUrl))
     setNextPath(destination)
     const supabase = createClient()
 
-    async function completeSession(accessToken: string, refreshToken: string) {
+    async function completeSession(accessToken: string, refreshToken: string, recovery = false) {
       if (completed.current) return
       completed.current = true
+
+      const finalDestination = recovery ? "/auth/update-password" : destination
+      if (recovery) {
+        setIsRecovery(true)
+        setNextPath(finalDestination)
+      }
 
       const response = await fetch("/api/auth/set-session", {
         method: "POST",
@@ -39,23 +52,35 @@ export default function ConfirmAccountPage() {
 
       setStatus("success")
       window.setTimeout(() => {
-        window.location.href = destination
+        window.location.href = finalDestination
       }, 900)
     }
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session) void completeSession(session.access_token, session.refresh_token)
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (recoveryFromQuery) return
+      if (session) void completeSession(session.access_token, session.refresh_token, event === "PASSWORD_RECOVERY")
     })
 
-    void supabase.auth.getSession().then(({ data }) => {
-      if (data.session) {
-        void completeSession(data.session.access_token, data.session.refresh_token)
-      } else {
-        window.setTimeout(() => {
-          if (!completed.current) setStatus("error")
-        }, 4500)
-      }
-    })
+    if (recoveryFromQuery && tokenHash) {
+      window.history.replaceState({}, document.title, window.location.pathname)
+      void supabase.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" }).then(({ data, error }) => {
+        if (error || !data.session) {
+          setStatus("error")
+          return
+        }
+        void completeSession(data.session.access_token, data.session.refresh_token, true)
+      })
+    } else {
+      void supabase.auth.getSession().then(({ data }) => {
+        if (data.session) {
+          void completeSession(data.session.access_token, data.session.refresh_token, Boolean(recoveryFromUrl))
+        } else {
+          window.setTimeout(() => {
+            if (!completed.current) setStatus("error")
+          }, 4500)
+        }
+      })
+    }
 
     return () => listener.subscription.unsubscribe()
   }, [])
@@ -64,7 +89,7 @@ export default function ConfirmAccountPage() {
     <main className="flex min-h-svh items-center justify-center bg-[#08070b] px-6 py-12 text-white">
       <div className="w-full max-w-md text-center">
         <Link href="/" className="inline-flex">
-          <Image src="/images/logo.png" alt="MIRAI" width={120} height={40} className="invert" style={{ width: "auto", height: "auto" }} />
+          <BrandMark className="text-xl text-white" />
         </Link>
         <section className="mt-8 rounded-lg border border-primary/25 bg-[#120d19] p-8 shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary">
@@ -73,18 +98,18 @@ export default function ConfirmAccountPage() {
             {status === "error" && <span className="text-xl font-bold">!</span>}
           </div>
           <h1 className="mt-6 text-2xl font-bold tracking-tight">
-            {status === "loading" && "Attivazione MIRAI Society"}
-            {status === "success" && "Account Society attivo"}
+            {status === "loading" && (isRecovery ? "Verifica del recupero password" : "Attivazione MIRΛI Society")}
+            {status === "success" && (isRecovery ? "Link verificato" : "Account Society attivo")}
             {status === "error" && "Link non valido o scaduto"}
           </h1>
           <p className="mt-3 text-sm leading-6 text-white/50">
-            {status === "loading" && "Stiamo verificando la tua email e preparando il tuo accesso."}
-            {status === "success" && "Tutto pronto. Stai tornando al tuo percorso."}
-            {status === "error" && "Prova ad accedere con le tue credenziali oppure ripeti la registrazione."}
+            {status === "loading" && (isRecovery ? "Stiamo verificando il link sicuro ricevuto via email." : "Stiamo verificando la tua email e preparando il tuo accesso.")}
+            {status === "success" && (isRecovery ? "Tutto pronto. Ora puoi scegliere la nuova password." : "Tutto pronto. Stai tornando al tuo percorso.")}
+            {status === "error" && (isRecovery ? "Richiedi un nuovo link dalla pagina di recupero password." : "Prova ad accedere con le tue credenziali oppure ripeti la registrazione.")}
           </p>
           {status === "error" && (
-            <Link href={`/auth/login?redirectTo=${encodeURIComponent(nextPath)}`} className="mt-6 inline-flex rounded-full bg-white px-5 py-3 text-[9px] font-bold uppercase tracking-[0.18em] text-black">
-              Vai al login
+            <Link href={isRecovery ? "/auth/forgot-password" : `/auth/login?redirectTo=${encodeURIComponent(nextPath)}`} className="mt-6 inline-flex rounded-full bg-white px-5 py-3 text-[9px] font-bold uppercase tracking-[0.18em] text-black">
+              {isRecovery ? "Richiedi un nuovo link" : "Vai al login"}
             </Link>
           )}
         </section>

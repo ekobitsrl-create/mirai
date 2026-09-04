@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Plus, Pencil, Trash2, X, Check, Package, Download } from "lucide-react"
 import { ImageUpload } from "@/components/image-upload"
+import { stylizeBrandText } from "@/lib/brand"
 
 type Product = {
   id: string
@@ -116,12 +117,12 @@ export function AdminProductTable({ products, categories = [] }: { products: Pro
       const result = await importMiraiSupplierCatalog()
       const categoryMessage = result.categoryCreated ? " Categorie mancanti create." : " Immagini categoria aggiornate."
       setFeedback(
-        `${result.inserted} prodotti MIRAI importati, ${result.skipped} già presenti su ${result.total}.${categoryMessage} `
+        `${result.inserted} prodotti MIRΛI importati, ${result.skipped} già presenti su ${result.total}.${categoryMessage} `
         + "Taglie e quantità sono state applicate dal catalogo fornitore.",
       )
     } catch (err) {
       console.error(err)
-      setFeedback(err instanceof Error ? err.message : "Importazione catalogo MIRAI non riuscita.")
+      setFeedback(err instanceof Error ? err.message : "Importazione catalogo MIRΛI non riuscita.")
     } finally {
       setIsSubmitting(false)
     }
@@ -146,7 +147,7 @@ export function AdminProductTable({ products, categories = [] }: { products: Pro
           className="h-10 gap-2 border-primary/40 text-xs uppercase tracking-widest text-primary hover:bg-primary/10 hover:text-primary"
         >
           <Download className="h-4 w-4" />
-          {isSubmitting ? "Importazione..." : "Importa catalogo MIRAI"}
+          {isSubmitting ? "Importazione..." : "Importa catalogo MIRΛI"}
         </Button>
         {blackIslandCount > 0 && (
           <Button
@@ -256,7 +257,7 @@ export function AdminProductTable({ products, categories = [] }: { products: Pro
                   {/* Info */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-3 mb-1">
-                      <h3 className="font-semibold text-foreground truncate">{product.name}</h3>
+                      <h3 className="font-semibold text-foreground truncate">{stylizeBrandText(product.name)}</h3>
                       {product.is_new && (
                         <span className="text-[10px] uppercase tracking-widest px-2 py-0.5 bg-primary/10 text-primary rounded-full">
                           Nuovo
@@ -269,7 +270,7 @@ export function AdminProductTable({ products, categories = [] }: { products: Pro
                       )}
                     </div>
                     <p className="text-sm text-muted-foreground mb-2 truncate">
-                      {product.description || "Nessuna descrizione"}
+                        {product.description ? stylizeBrandText(product.description) : "Nessuna descrizione"}
                     </p>
                     <div className="flex items-center gap-4 text-xs text-muted-foreground">
                       <span className="font-mono text-foreground">

@@ -83,7 +83,7 @@ export default async function GuideArticlePage({ params }: GuidePageProps) {
               {guide.title}
             </h1>
             <div className="mt-7 flex flex-wrap items-center gap-4 text-[10px] uppercase tracking-[0.17em] text-white/35">
-              <span>MIRAI LAB STORE</span>
+              <span>MIRΛI LAB STORE</span>
               <span className="h-1 w-1 rounded-full bg-primary" />
               <span className="inline-flex items-center gap-2"><Clock3 className="h-3.5 w-3.5" /> {readingMinutes} min</span>
               <span className="h-1 w-1 rounded-full bg-primary" />

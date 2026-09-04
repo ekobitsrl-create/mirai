@@ -12,6 +12,7 @@ import {
   withDemoProducts,
 } from "@/lib/products"
 import { getAbsoluteUrl, SITE_URL } from "@/lib/site-url"
+import { stylizeBrandText } from "@/lib/brand"
 
 export const revalidate = 300
 
@@ -42,25 +43,26 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
   if (!product || isBlackIslandProduct(product)) return { title: "Prodotto non trovato" }
 
-  const description = product.description || `Scopri ${product.name} su MIRAI: design streetwear curato nei dettagli, disponibile nelle taglie indicate.`
+  const displayName = stylizeBrandText(product.name)
+  const description = stylizeBrandText(product.description || `Scopri ${product.name} su MIRΛI: design streetwear curato nei dettagli, disponibile nelle taglie indicate.`)
   const imageUrl = absoluteProductImage(product.image_url)
   const productPath = `/prodotto/${encodeURIComponent(id)}`
 
   return {
-    title: product.name,
+    title: displayName,
     description,
     robots: isPrivateCheckoutProduct(product) ? { index: false, follow: false } : undefined,
     alternates: { canonical: productPath },
     openGraph: {
-      title: `${product.name} - MIRAI`,
+      title: `${displayName} - MIRΛI`,
       description,
       type: "website",
       url: getAbsoluteUrl(productPath),
-      images: imageUrl ? [{ url: imageUrl, width: 800, height: 1067, alt: product.name }] : undefined,
+      images: imageUrl ? [{ url: imageUrl, width: 800, height: 1067, alt: displayName }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.name} - MIRAI`,
+      title: `${displayName} - MIRΛI`,
       description,
       images: imageUrl ? [imageUrl] : undefined,
     },
@@ -136,7 +138,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     "@type": "Product",
     "@id": `${productUrl}#product`,
     name: product.name,
-    description: product.description || `${product.name} - MIRAI`,
+    description: product.description || `${product.name} - MIRΛI`,
     image: productImages.length ? productImages : undefined,
     sku: product.supplier_sku || product.id,
     mpn: supplierSettings.mpn,

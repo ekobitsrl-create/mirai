@@ -8,6 +8,7 @@ import { useCart } from "@/lib/cart-context"
 import { useLanguage } from "@/lib/language-context"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { customizationSummary } from "@/lib/customization"
+import { stylizeBrandText } from "@/lib/brand"
 
 export function CartSidebar() {
   const { items, removeItem, updateQuantity, getTotal, itemCount, clearCart } = useCart()
@@ -69,7 +70,7 @@ export function CartSidebar() {
                     </div>
                     <div className="flex-1 flex flex-col justify-between min-w-0">
                       <div>
-                        <h4 className="text-sm font-medium text-foreground truncate">{item.name}</h4>
+                        <h4 className="text-sm font-medium text-foreground truncate">{stylizeBrandText(item.name)}</h4>
                         <p className="text-xs text-muted-foreground mt-0.5">{t.cart.size}: {item.size}</p>
                         {item.customization && (
                           <p className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-primary/80">

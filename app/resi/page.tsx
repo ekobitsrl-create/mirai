@@ -6,14 +6,14 @@ import { Footer } from "@/components/footer"
 import { COMPANY_INFO } from "@/lib/company-info"
 
 export const metadata: Metadata = {
-  title: "Resi e Rimborsi - MIRAI",
+  title: "Resi e Rimborsi - MIRΛI",
   alternates: { canonical: "/resi" },
-  description: "Politica di reso e rimborso per gli acquisti effettuati su MIRAI.",
+  description: "Politica di reso e rimborso per gli acquisti effettuati su MIRΛI.",
 }
 
 const returnSteps = [
   `Scrivi entro 14 giorni dalla consegna a ${COMPANY_INFO.email} indicando numero ordine, email usata per l'acquisto e motivo del reso.`,
-  "Quando il reso e approvato, MIRAI sostiene le spese di spedizione e invia un'etichetta prepagata con le istruzioni di rientro.",
+  "Quando il reso e approvato, MIRΛI sostiene le spese di spedizione e invia un'etichetta prepagata con le istruzioni di rientro.",
   "Imballa il prodotto in modo sicuro, preferibilmente nella confezione originale, con cartellini ed eventuali accessori.",
   "Consegna il pacco al corriere o al punto indicato nelle istruzioni di reso.",
   "Dopo ricezione e verifica, il rimborso viene emesso entro 14 giorni sullo stesso metodo di pagamento usato dal cliente al checkout.",
@@ -49,13 +49,13 @@ export default function ResiPage() {
             Resi e Rimborsi
           </h1>
           <p className="mb-12 max-w-2xl text-lg text-muted-foreground text-pretty">
-            Questa pagina e accessibile senza login e riassume tempi, metodo di reso, costi e modalita di rimborso per gli ordini MIRAI.
+            Questa pagina e accessibile senza login e riassume tempi, metodo di reso, costi e modalita di rimborso per gli ordini MIRΛI.
           </p>
 
           <div className="mb-16 grid grid-cols-1 gap-4 md:grid-cols-3">
             {[
               { icon: Clock, title: "14 giorni", desc: "Puoi richiedere il reso dalla data di consegna." },
-              { icon: RotateCcw, title: "Spese a carico MIRAI", desc: "Etichetta prepagata per ogni reso approvato." },
+              { icon: RotateCcw, title: "Spese a carico MIRΛI", desc: "Etichetta prepagata per ogni reso approvato." },
               { icon: CheckCircle, title: "Rimborso entro 14 giorni", desc: "Sullo stesso metodo di pagamento usato al checkout." },
             ].map((item) => (
               <div key={item.title} className="rounded-lg border border-border bg-card p-6 text-center">
@@ -124,10 +124,10 @@ export default function ResiPage() {
                 Costi di restituzione
               </h2>
               <p className="leading-relaxed">
-                Per ogni reso approvato, MIRAI sostiene le spese di spedizione del reso e invia un'etichetta prepagata. Non spedire il prodotto prima di aver ricevuto le istruzioni via email.
+                Per ogni reso approvato, MIRΛI sostiene le spese di spedizione del reso e invia un'etichetta prepagata. Non spedire il prodotto prima di aver ricevuto le istruzioni via email.
               </p>
               <p className="leading-relaxed">
-                MIRAI non applica costi di reintegro magazzino.
+                MIRΛI non applica costi di reintegro magazzino.
               </p>
             </section>
 

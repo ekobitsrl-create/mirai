@@ -9,7 +9,7 @@ import { buildSeoMetadata, createWebPageJsonLd } from "@/lib/seo"
 export const revalidate = 300
 
 const COLLECTIONS_DESCRIPTION =
-  "Acquista abbigliamento streetwear online: t-shirt oversize, camicie, bermuda, cappelli custom e selezioni urban uomo MIRAI."
+  "Acquista abbigliamento streetwear online: t-shirt oversize, camicie, bermuda, cappelli custom e selezioni urban uomo MIRΛI."
 
 export const metadata = buildSeoMetadata({
   title: "Abbigliamento streetwear online",

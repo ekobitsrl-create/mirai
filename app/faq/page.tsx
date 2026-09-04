@@ -6,8 +6,8 @@ import { Footer } from "@/components/footer"
 import { COMPANY_INFO } from "@/lib/company-info"
 
 export const metadata: Metadata = {
-  title: "FAQ - MIRAI",
-  description: "Domande frequenti sugli acquisti, spedizioni, resi e molto altro su MIRAI.",
+  title: "FAQ - MIRΛI",
+  description: "Domande frequenti sugli acquisti, spedizioni, resi e molto altro su MIRΛI.",
   alternates: { canonical: "/faq" },
 }
 
@@ -55,7 +55,7 @@ const faqs = [
       },
       {
         q: "Il reso e gratuito?",
-        a: "Si. Per ogni reso approvato, MIRAI invia un'etichetta prepagata e sostiene le spese di restituzione, secondo le condizioni indicate nella pagina Resi e Rimborsi.",
+        a: "Si. Per ogni reso approvato, MIRΛI invia un'etichetta prepagata e sostiene le spese di restituzione, secondo le condizioni indicate nella pagina Resi e Rimborsi.",
       },
       {
         q: "Quanto tempo ci vuole per il rimborso?",
@@ -76,7 +76,7 @@ const faqs = [
       },
       {
         q: "Posso personalizzare un capo?",
-        a: "Si, nel nostro MIRAI LAB STORE di Catania offriamo un servizio di personalizzazione. Per il servizio online, contattaci per verificare le opzioni disponibili.",
+        a: "Si, nel nostro MIRΛI LAB STORE di Catania offriamo un servizio di personalizzazione. Per il servizio online, contattaci per verificare le opzioni disponibili.",
       },
     ],
   },

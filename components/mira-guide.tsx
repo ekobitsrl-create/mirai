@@ -14,6 +14,7 @@ import {
 } from "react"
 import { getMiraLocalReply, setMiraCatalog, type MiraIntent } from "@/lib/mira-knowledge"
 import type { StoreProduct } from "@/lib/products"
+import { stylizeBrandText } from "@/lib/brand"
 
 type MiraVariant = "male" | "female"
 type MiraAssetPose = "idle" | "listening" | "speaking"
@@ -130,7 +131,7 @@ function MiraModel({
     <div
       className={`mira-model mira-model-state-${pose} relative h-32 w-24 md:h-52 md:w-36 ${className}`}
       role="img"
-      aria-label={`MIRA, avatar ${variant === "female" ? "femminile" : "maschile"}, posa ${pose}`}
+      aria-label={`MIRΛ, avatar ${variant === "female" ? "femminile" : "maschile"}, posa ${pose}`}
     >
       <div className="mira-model-glow absolute inset-x-[7%] bottom-[1%] h-[24%] rounded-full bg-primary/45 blur-2xl" />
       <div className="mira-model-scan pointer-events-none absolute inset-x-[15%] z-10 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent shadow-[0_0_9px_rgba(159,134,255,0.8)]" />
@@ -179,7 +180,7 @@ function VariantCard({
       />
       <span className="absolute inset-x-3 bottom-3 flex items-end justify-between rounded-xl border border-white/10 bg-black/65 px-3 py-2 backdrop-blur-md">
         <span>
-          <span className="block text-[8px] uppercase tracking-[0.22em] text-primary">MIRA</span>
+          <span className="block text-[8px] uppercase tracking-[0.22em] text-primary">MIRΛ</span>
           <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
             {variant === "female" ? "Femminile" : "Maschile"}
           </span>
@@ -264,7 +265,7 @@ export function MiraGuide() {
       if (saved === "male" || saved === "female") savedVariant = saved
       setMinimized(window.localStorage.getItem(MINIMIZED_STORAGE_KEY) === "true")
     } catch {
-      // MIRA remains available when storage is blocked.
+      // MIRΛ remains available when storage is blocked.
     }
 
     const stage = getStageSize()
@@ -308,7 +309,7 @@ export function MiraGuide() {
 
     if (!savedVariant) {
       try {
-        // A cleared or unavailable preference must never make MIRA disappear.
+        // A cleared or unavailable preference must never make MIRΛ disappear.
         window.localStorage.setItem(VARIANT_STORAGE_KEY, initialVariant)
       } catch {
         // The default avatar remains available for the current visit.
@@ -728,7 +729,7 @@ export function MiraGuide() {
           className="mira-selector-backdrop fixed inset-0 z-[90] flex items-end justify-center bg-black/65 p-4 backdrop-blur-md md:items-center"
           role="dialog"
           aria-modal="true"
-          aria-label="Scegli la tua MIRA"
+          aria-label="Scegli la tua MIRΛ"
         >
           <section className="mira-selector relative w-full max-w-xl overflow-hidden rounded-[28px] border border-primary/35 bg-[#120c1a]/95 p-5 text-white shadow-[0_0_80px_rgba(126,87,194,0.35)] md:p-6">
             <div className="pointer-events-none absolute inset-x-20 top-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent shadow-[0_0_18px_rgba(159,134,255,0.95)]" />
@@ -737,7 +738,7 @@ export function MiraGuide() {
                 type="button"
                 onClick={() => setShowSelector(false)}
                 className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-white/45 transition-colors hover:bg-white/5 hover:text-white"
-                aria-label="Chiudi selezione MIRA"
+                aria-label="Chiudi selezione MIRΛ"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -747,7 +748,7 @@ export function MiraGuide() {
                 <Sparkles className="h-3.5 w-3.5" />
                 <p className="text-[9px] font-semibold uppercase tracking-[0.24em]">La tua guida</p>
               </div>
-              <h2 className="mt-2 text-2xl font-medium tracking-[-0.04em]">Scegli la tua MIRA</h2>
+              <h2 className="mt-2 text-2xl font-medium tracking-[-0.04em]">Scegli la tua MIRΛ</h2>
               <p className="mt-1.5 text-xs leading-5 text-white/50">
                 Tienila premuta per spostarla. Toccala per scrivere o parlare.
               </p>
@@ -761,7 +762,7 @@ export function MiraGuide() {
               onClick={chooseVariant}
               className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-[10px] font-bold uppercase tracking-[0.2em] text-primary-foreground shadow-[0_0_28px_rgba(159,134,255,0.35)] transition-all hover:brightness-110 hover:shadow-[0_0_38px_rgba(159,134,255,0.5)]"
             >
-              Continua con MIRA {pendingVariant === "female" ? "F" : "M"}
+              Continua con MIRΛ {pendingVariant === "female" ? "F" : "M"}
               <ArrowRight className="h-4 w-4" />
             </button>
           </section>
@@ -774,8 +775,8 @@ export function MiraGuide() {
           onClick={() => setMiraMinimized(false)}
           className={`mira-peek ${peekOnRight ? "mira-peek-right" : "mira-peek-left"}`}
           style={{ top: peekTop }}
-          aria-label="Mostra MIRA"
-          title="Mostra MIRA"
+          aria-label="Mostra MIRΛ"
+          title="Mostra MIRΛ"
         >
           <span className="absolute inset-0 bg-[#120c19]/88 backdrop-blur-md" />
           <span className="absolute left-1/2 top-0 h-40 w-20 -translate-x-1/2 md:h-48 md:w-24">
@@ -789,7 +790,7 @@ export function MiraGuide() {
             />
           </span>
           <span className="absolute inset-x-0 bottom-0 h-4 bg-gradient-to-t from-[#120c19] to-transparent" />
-          <span className="sr-only">Riapri MIRA</span>
+          <span className="sr-only">Riapri MIRΛ</span>
         </button>
       )}
 
@@ -798,7 +799,7 @@ export function MiraGuide() {
           ref={stageRef}
           className={`mira-presence ${isDragging ? "mira-is-dragging" : ""}`}
           style={{ left: position.x, top: position.y }}
-          aria-label="MIRA, guida del sito"
+          aria-label="MIRΛ, guida del sito"
         >
           {(expanded || showNudge) && !isDragging && (
             <section
@@ -806,7 +807,7 @@ export function MiraGuide() {
                 bubbleOnLeft ? "mira-bubble-left" : "mira-bubble-right"
               }`}
               style={{ left: bubbleLeft, top: bubbleTop, width: bubbleWidth }}
-              aria-label={expanded ? "Parla con MIRA" : "Suggerimento di MIRA"}
+              aria-label={expanded ? "Parla con MIRΛ" : "Suggerimento di MIRΛ"}
               aria-live="polite"
             >
               {expanded ? (
@@ -814,18 +815,18 @@ export function MiraGuide() {
                   <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-primary">MIRA</p>
+                        <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-primary">MIRΛ</p>
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,0.9)]" />
                       </div>
                       <p className="mt-0.5 text-[8px] uppercase tracking-[0.13em] text-white/35">
-                        {isListening ? "Ti ascolto" : isThinking ? "Ci sto pensando" : isSpeaking ? "Ti rispondo" : "Guida MIRAI"}
+                        {isListening ? "Ti ascolto" : isThinking ? "Ci sto pensando" : isSpeaking ? "Ti rispondo" : "Guida MIRΛI"}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={closeBubble}
                       className="flex h-8 w-8 items-center justify-center rounded-full text-white/40 transition-colors hover:bg-white/5 hover:text-white"
-                      aria-label="Chiudi MIRA"
+                      aria-label="Chiudi MIRΛ"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -833,14 +834,14 @@ export function MiraGuide() {
 
                   <div className="px-4 pb-3 pt-3.5">
                     <div className="min-h-16 rounded-2xl border border-white/[0.08] bg-white/[0.035] px-3.5 py-3 text-[12px] leading-5 text-white/78">
-                      <p>{reply.text}</p>
+                      <p>{stylizeBrandText(reply.text)}</p>
                       {reply.href && reply.label && (
                         <Link
                           href={reply.href}
                           onClick={() => setExpanded(false)}
                           className="mt-2.5 inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-primary transition-colors hover:text-white"
                         >
-                          {reply.label} <ArrowRight className="h-3 w-3" />
+                          {stylizeBrandText(reply.label)} <ArrowRight className="h-3 w-3" />
                         </Link>
                       )}
                     </div>
@@ -855,10 +856,10 @@ export function MiraGuide() {
                       <input
                         value={input}
                         onChange={(event) => setInput(event.target.value)}
-                        placeholder={isListening ? "Ti ascolto…" : "Chiedi qualcosa a MIRA…"}
+                        placeholder={isListening ? "Ti ascolto…" : "Chiedi qualcosa a MIRΛ…"}
                         maxLength={240}
                         className="h-9 min-w-0 flex-1 bg-transparent px-2 text-xs text-white outline-none placeholder:text-white/30"
-                        aria-label="Richiesta per MIRA"
+                        aria-label="Richiesta per MIRΛ"
                       />
                       <button
                         type="button"
@@ -869,8 +870,8 @@ export function MiraGuide() {
                             ? "bg-red-500/90 text-white shadow-[0_0_18px_rgba(239,68,68,0.45)]"
                             : "bg-white/[0.07] text-white/55 hover:bg-primary/20 hover:text-primary disabled:cursor-not-allowed disabled:opacity-25"
                         }`}
-                        aria-label={isListening ? "Ferma ascolto" : "Parla con MIRA"}
-                        title={speechSupported ? "Parla con MIRA" : "Microfono non supportato da questo browser"}
+                        aria-label={isListening ? "Ferma ascolto" : "Parla con MIRΛ"}
+                        title={speechSupported ? "Parla con MIRΛ" : "Microfono non supportato da questo browser"}
                       >
                         {speechSupported ? <Mic className="h-3.5 w-3.5" /> : <MicOff className="h-3.5 w-3.5" />}
                       </button>
@@ -878,14 +879,14 @@ export function MiraGuide() {
                         type="submit"
                         disabled={!input.trim() || isThinking}
                         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:bg-white/[0.08] disabled:text-white/25"
-                        aria-label="Invia richiesta a MIRA"
+                        aria-label="Invia richiesta a MIRΛ"
                       >
                         <Send className="h-3.5 w-3.5" />
                       </button>
                     </form>
 
                     <p className="mt-2 flex items-center justify-center gap-1.5 text-[8px] uppercase tracking-[0.12em] text-white/28">
-                      <Move className="h-3 w-3" /> Tieni premuto MIRA per spostarla
+                      <Move className="h-3 w-3" /> Tieni premuto MIRΛ per spostarla
                     </p>
                   </div>
                 </>
@@ -898,7 +899,7 @@ export function MiraGuide() {
                   }}
                   className="block w-full p-3.5 text-left"
                 >
-                  <span className="block text-[8px] font-semibold uppercase tracking-[0.22em] text-primary">MIRA</span>
+                  <span className="block text-[8px] font-semibold uppercase tracking-[0.22em] text-primary">MIRΛ</span>
                   <span className="mt-1.5 block pr-3 text-[13px] font-medium leading-5 text-white/90">{contextualPrompt}</span>
                   <span className="mt-2 block text-[8px] uppercase tracking-[0.14em] text-white/35">Tocca per chiedere</span>
                 </button>
@@ -908,7 +909,7 @@ export function MiraGuide() {
 
           {isDragging && (
             <div className="mira-drag-label absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-primary/35 bg-[#120c19]/90 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.15em] text-white shadow-[0_0_24px_rgba(159,134,255,0.3)]">
-              Sposta MIRA
+              Sposta MIRΛ
             </div>
           )}
 
@@ -927,7 +928,7 @@ export function MiraGuide() {
               if (!isDragging) setLookOffset({ x: 0, y: 0 })
             }}
             className="mira-character-button group relative block touch-none select-none rounded-[45%] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-            aria-label="Apri MIRA. Tieni premuto per spostarla"
+            aria-label="Apri MIRΛ. Tieni premuto per spostarla"
           >
             <span className="absolute inset-x-[12%] bottom-[6%] h-14 rounded-full border border-primary/22 bg-[#120c19]/45 shadow-[0_0_38px_rgba(159,134,255,0.34)] backdrop-blur-sm transition-all group-hover:border-primary/55 group-hover:shadow-[0_0_54px_rgba(159,134,255,0.55)]" />
             <div
@@ -937,7 +938,7 @@ export function MiraGuide() {
               <MiraModel variant={activeVariant} pose={currentPose} faceRight={!bubbleOnLeft} />
             </div>
             <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-primary/30 bg-black/70 px-2.5 py-1 text-[7px] font-semibold uppercase tracking-[0.18em] text-white/85 backdrop-blur-md">
-              {isListening ? "ASCOLTO" : "MIRA"}
+              {isListening ? "ASCOLTO" : "MIRΛ"}
             </span>
           </button>
 
@@ -945,7 +946,7 @@ export function MiraGuide() {
             type="button"
             onClick={openSelector}
             className="mira-avatar-switch absolute -bottom-1 right-0 flex h-8 w-8 items-center justify-center rounded-full border border-primary/25 bg-[#120c19]/85 text-white/45 shadow-[0_0_18px_rgba(159,134,255,0.2)] backdrop-blur-md transition-all hover:border-primary/60 hover:text-white"
-            aria-label="Cambia avatar MIRA"
+            aria-label="Cambia avatar MIRΛ"
           >
             <UserRoundCog className="h-3.5 w-3.5" />
           </button>
@@ -954,8 +955,8 @@ export function MiraGuide() {
             type="button"
             onClick={() => setMiraMinimized(true)}
             className="absolute -right-1 top-0 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/80 text-white/70 shadow-[0_0_18px_rgba(0,0,0,0.55)] backdrop-blur-md transition-all hover:border-primary/60 hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            aria-label="Nascondi MIRA sul bordo"
-            title="Nascondi MIRA"
+            aria-label="Nascondi MIRΛ sul bordo"
+            title="Nascondi MIRΛ"
           >
             <X className="h-4 w-4" />
           </button>

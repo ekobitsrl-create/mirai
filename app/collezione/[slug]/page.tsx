@@ -37,7 +37,7 @@ async function getStaticCategory(slug: string, supabase: SupabaseClient) {
     id: `static-${slug}`,
     name: STATIC_CATEGORY_NAMES[slug] || slug.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()),
     slug,
-    description: `Scopri i nuovi capi ${STATIC_CATEGORY_NAMES[slug] || slug} disponibili su MIRAI LAB STORE.`,
+    description: `Scopri i nuovi capi ${STATIC_CATEGORY_NAMES[slug] || slug} disponibili su MIRΛI LAB STORE.`,
     image_url: matchingProduct?.image_url || null,
     parent_id: null,
     sort_order: 99,
@@ -63,14 +63,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const categoryName = category?.name || STATIC_CATEGORY_NAMES[slug] || slug
   const description = seo?.description
     || category?.description
-    || `Scopri la collezione ${categoryName} su MIRAI. Pezzi esclusivi di streetwear e accessori custom.`
+    || `Scopri la collezione ${categoryName} su MIRΛI. Pezzi esclusivi di streetwear e accessori custom.`
   const title = seo?.title || `${categoryName} - Collezione`
 
   return buildSeoMetadata({
     title,
     description,
     path: `/collezione/${encodeURIComponent(slug)}`,
-    keywords: seo?.keywords || [categoryName, `${categoryName} streetwear`, "MIRAI streetwear"],
+    keywords: seo?.keywords || [categoryName, `${categoryName} streetwear`, "MIRΛI streetwear"],
     image: category?.image_url ? getAbsoluteUrl(category.image_url) : undefined,
   })
 }
@@ -156,7 +156,7 @@ export default async function CollezionePage({ params }: { params: Promise<{ slu
           __html: JSON.stringify(createWebPageJsonLd({
             type: "CollectionPage",
             name: seo?.title || category.name,
-            description: seo?.description || category.description || `Collezione ${category.name} MIRAI.`,
+            description: seo?.description || category.description || `Collezione ${category.name} MIRΛI.`,
             path: `/collezione/${encodeURIComponent(slug)}`,
           })),
         }}

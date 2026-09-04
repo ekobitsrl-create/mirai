@@ -17,7 +17,7 @@ const HOME_PILLARS = [
   },
   {
     title: "T-shirt personalizzate online",
-    text: "Carica una grafica o aggiungi una scritta e crea la tua heavy tee nel MIRAI Custom Lab.",
+    text: "Carica una grafica o aggiungi una scritta e crea la tua heavy tee nel MIRΛI Custom Lab.",
     href: "/custom-lab",
     label: "Apri il Custom Lab",
   },
@@ -31,7 +31,7 @@ export function HomeSeoContent() {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
             <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.28em] text-primary">
-              <MapPin className="h-3.5 w-3.5" /> MIRAI / Catania
+              <MapPin className="h-3.5 w-3.5" /> MIRΛI / Catania
             </p>
             <h2 className="mt-4 max-w-xl font-[family-name:var(--font-space-grotesk)] text-3xl font-bold uppercase leading-tight tracking-[-0.04em] sm:text-5xl">
               Streetwear a Catania, online e in store.
@@ -39,14 +39,14 @@ export function HomeSeoContent() {
           </div>
           <div className="max-w-2xl lg:justify-self-end">
             <p className="text-sm leading-7 text-white/55 sm:text-base">
-              MIRAI LAB STORE è un concept streetwear nato a Catania. Uniamo abbigliamento urban uomo, capi oversize e custom culture in uno shop online e nel futuro spazio fisico di Via Umberto 95.
+              MIRΛI LAB STORE è un concept streetwear nato a Catania. Uniamo abbigliamento urban uomo, capi oversize e custom culture in uno shop online e nel futuro spazio fisico di Via Umberto 95.
             </p>
             <div className="mt-5 flex flex-wrap gap-4 text-[10px] font-bold uppercase tracking-[0.18em]">
               <Link href="/negozio" className="inline-flex items-center gap-2 text-primary transition-colors hover:text-white">
                 Negozio streetwear Catania <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link href="/chi-siamo" className="inline-flex items-center gap-2 text-white/55 transition-colors hover:text-white">
-                Il concept MIRAI <ArrowRight className="h-3.5 w-3.5" />
+                Il concept MIRΛI <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
@@ -83,12 +83,12 @@ export function CatalogSeoContent() {
     <section className="border-t border-white/10 bg-[#0d0b11] px-6 py-20 text-white">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
-          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-primary">Shop MIRAI</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-primary">Shop MIRΛI</p>
           <h2 className="mt-4 font-[family-name:var(--font-space-grotesk)] text-3xl font-bold uppercase tracking-[-0.04em] sm:text-4xl">
             Abbigliamento streetwear online
           </h2>
           <p className="mt-5 text-sm leading-7 text-white/55 sm:text-base">
-            Scopri lo shop streetwear italiano MIRAI: abbigliamento oversize uomo, accessori custom e selezioni urban acquistabili online con schede dedicate a fit, taglie e composizione.
+            Scopri lo shop streetwear italiano MIRΛI: abbigliamento oversize uomo, accessori custom e selezioni urban acquistabili online con schede dedicate a fit, taglie e composizione.
           </p>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
